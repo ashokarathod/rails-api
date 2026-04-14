@@ -1,0 +1,52 @@
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+------------------------------------------------
+FetchCryptoPriceJobTest: test_schedules_next_job
+------------------------------------------------
+[ActiveJob] [FetchCryptoPriceJob] [78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac] Performing FetchCryptoPriceJob (Job ID: 78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac) from Test(default)
+[ActiveJob] [FetchCryptoPriceJob] [78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac] [FetchCryptoPriceJob] Updated bitcoin: $75292
+[ActiveJob] [FetchCryptoPriceJob] [78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac] [FetchCryptoPriceJob] Updated ethereum: $2368.8
+[ActiveJob] [FetchCryptoPriceJob] [78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac] [FetchCryptoPriceJob] Updated solana: $86.42
+[ActiveJob] [FetchCryptoPriceJob] [78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac] Performed FetchCryptoPriceJob (Job ID: 78fe0bc3-309c-4b70-bd0b-70e1dd79d4ac) from Test(default) in 1716.4ms
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+-----------------------------------------------------------
+FetchCryptoPriceJobTest: test_performs_fetching_and_caching
+-----------------------------------------------------------
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] Performing FetchCryptoPriceJob (Job ID: 292e6ed3-83a3-499a-8526-55c9b533ade7) from Test(default)
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] [FetchCryptoPriceJob] Updated bitcoin: $50000
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] [FetchCryptoPriceJob] Updated ethereum: $3000
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] [FetchCryptoPriceJob] Updated solana: $100
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] Enqueued FetchCryptoPriceJob (Job ID: 7620dee1-84ec-4d5f-8237-56219ffdbd62) to Test(default) at 2026-04-14 14:51:49 UTC
+[ActiveJob] [FetchCryptoPriceJob] [292e6ed3-83a3-499a-8526-55c9b533ade7] Performed FetchCryptoPriceJob (Job ID: 292e6ed3-83a3-499a-8526-55c9b533ade7) from Test(default) in 3.05ms
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+----------------------------------------------------
+CryptoPriceCacheTest: test_reads_and_writes_to_cache
+----------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+---------------------------------------------------------
+CryptoPriceCacheTest: test_fetches_from_API_if_cache_miss
+---------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+----------------------------------------------------------------------------
+Api::V1::PricesControllerTest: test_should_return_error_if_price_unavailable
+----------------------------------------------------------------------------
+Started GET "/api/v1/prices/nonexistent" for 127.0.0.1 at 2026-04-14 20:20:49 +0530
+Processing by Api::V1::PricesController#show as HTML
+  Parameters: {"symbol"=>"nonexistent"}
+Completed 503 Service Unavailable in 6ms (Views: 0.1ms | ActiveRecord: 0.0ms | Allocations: 4836)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+---------------------------------------------------
+Api::V1::PricesControllerTest: test_should_get_show
+---------------------------------------------------
+Started GET "/api/v1/prices/bitcoin" for 127.0.0.1 at 2026-04-14 20:20:50 +0530
+Processing by Api::V1::PricesController#show as HTML
+  Parameters: {"symbol"=>"bitcoin"}
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms | Allocations: 147)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
